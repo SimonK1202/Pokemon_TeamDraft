@@ -74,7 +74,10 @@ opponent, not only the league of a specific game.
 - **R11 Offensive coverage.** For each Pokémon and the whole team (without option slots and option moves): which defending types the chosen damaging moves
   hit super-effective, neutral, not very effective or not at all. STAB moves are marked.
 - **R12 Defensive coverage.** For each Pokémon and the whole team (without option slots): the multiplier each attacking type has
-  against it (×0 to ×4), **type chart only**.
+  against it (×0 to ×4), **type chart only**. Per Pokémon: one row per multiplier (×4, ×2, ×½, ×¼, ×0; ×1 is left out) with the attacking types as badges.
+  Badges use 3-letter abbreviations (e.g. FIR) until there are type symbols.
+  For the team: each member's multiplier per attacking type, and per attacking type how many members are
+  weak (×2, ×4), resist (×½, ×¼) or are immune (×0). Defense is done first, offense (R11, with STAB) follows.
 - **R13 Reporting.** The GUI shows the final team with the coverage results (R11, R12).
 - **R14 Draft layout** (agreed with stakeholders). One row per Pokémon, 6 team rows then 2 option rows. Each row:
   picture, stats (level from `config.toml`, IV 0) with nature, ability and held item listed below (marked when the

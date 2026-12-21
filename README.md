@@ -10,13 +10,14 @@ First games: Red, Blue, Yellow, Gold, Silver, Crystal, FireRed, LeafGreen. More 
 
 ## Status
 
-**Current:** the data of all 8 games is imported and checked against the original games. In the app you pick a game and see its Pokédex (types, base stats, how to obtain each Pokémon) and the data model behind it. For Red, Blue and Yellow the *Team draft* tab shows the layout of the drafter, still as placeholders: one row per Pokémon (6 team slots, 2 option slots) with stats, nature, ability, item, moves with their coverage and the Pokémon's coverage, and the team coverage below.
+**Current:** the data of all 8 games is imported and checked against the original games. In the app you pick a game and see its Pokédex (types, base stats, how to obtain each Pokémon) and the data model behind it. For Red, Blue and Yellow the *Team draft* tab shows the layout of the drafter, still as placeholders: one row per Pokémon (6 team slots, 2 option slots) with stats, nature, ability, item, moves with their coverage and the Pokémon's coverage, and the team coverage below. Defensive coverage has its final shape: per Pokémon one row per multiplier (×4, ×2, ×½, ×¼, ×0) with small colored type badges (3-letter abbreviations); for the team a table with each member's multiplier per attacking type and how many members are weak, resist or are immune. The calculation itself is not written yet.
 
 **Planned next (order may change):**
 - Detailed check of the Gen 2-3 data against the original games (Gen 1 is fully checked)
 - Stat and attack-power calculators
 - GUI: select Pokémon and moves in the draft layout (team of 6 plus 2 option slots, 4 moves plus 2 option moves)
-- Team and coverage calculators
+- Defensive coverage calculation (structure, tests and GUI are in place)
+- Offensive coverage calculator with STAB
 - Team report in the GUI
 
 ## Setup

@@ -40,6 +40,9 @@ def test_gen_1_game_shows_the_draft():
     labels = [m.value for m in app.markdown]
     assert sum("**Option 1**" in label for label in labels) == 1
     assert "Team coverage" in [sub.value for sub in app.subheader]
+    # Defensive placeholders: per Pokémon (8 rows) and one table for the team.
+    assert sum(">×4</span>" in label for label in labels) == 8
+    assert sum("| Attacking type |" in label for label in labels) == 1
 
 
 def test_other_games_show_no_draft():
