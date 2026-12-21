@@ -27,7 +27,7 @@ and nothing outside `data/` knows the file format.
 | `config.py` | Reads `config.toml` (e.g. level) | Done |
 | `data/` | Source manifest, importer (raw CSV → SQLite), repository that loads one game | Done |
 | `domain/` | Data model, see below | Done (no logic beyond validation yet) |
-| `calculators/` | Stats, attack power, coverage | Planned |
+| `calculators/` | Stats, attack power, coverage | Defensive coverage: structure and tests, calculation open; rest planned |
 | `reporting/` | View models for the GUI (game overview, data model, team draft layout) | Partly done |
 | `gui/` | Streamlit app | Game picker above all tabs; team draft placeholders (Gen 1), game data overview, data model |
 
@@ -66,6 +66,13 @@ and nothing outside `data/` knows the file format.
     enough to walk back the chain for availability and for moves of previous evolutions. The evolution method is
     used only to exclude trade evolutions. A separate evolution relation (several methods per species, as from
     Gen 4) was considered and postponed until a requirement needs it.
+11. **Defensive coverage is built per Pokémon, then summed for the team (R12).** `calculators/defensive_coverage.py`:
+    `defensive_profile` gives each attacking type's multiplier against one species, `team_defense` counts per attacking
+    type how many members are weak, resistant or immune. Reporting turns both into display rows; with no Pokémon
+    selected it shows placeholders, so the GUI already has its final shape. Callers pass team members only, so
+    option slots never reach the team sum. Type badges (abbreviation, color) and the effect of a multiplier
+    (weak, resist, immune) are decided in reporting; the GUI only maps them to HTML, so a type symbol can replace
+    the abbreviation in one place.
 
 ## Data model (`domain/`)
 
